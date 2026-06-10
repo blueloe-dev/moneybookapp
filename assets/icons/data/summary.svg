@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <rect x="14" y="18" width="52" height="44" rx="5" stroke="#4A4A4A" stroke-width="2.5" fill="none"/>
+  <line x1="24" y1="32" x2="56" y2="32" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="24" y1="40" x2="56" y2="40" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="24" y1="48" x2="44" y2="48" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">요약</text>
+</svg>

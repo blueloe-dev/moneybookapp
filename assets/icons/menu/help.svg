@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <circle cx="40" cy="40" r="26" stroke="#4A4A4A" stroke-width="2.5" fill="none"/>
+  <path d="M30 32 C30 26 50 26 50 36 C50 42 40 44 40 50" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <circle cx="40" cy="58" r="3" fill="#4A4A4A"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">도움말</text>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <line x1="18" y1="18" x2="62" y2="62" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+  <line x1="62" y1="18" x2="18" y2="62" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">닫기</text>
+</svg>

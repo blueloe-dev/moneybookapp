@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <line x1="14" y1="24" x2="66" y2="24" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="14" y1="38" x2="52" y2="38" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="14" y1="52" x2="38" y2="52" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M58 30 L66 44 L50 44 Z" fill="#4A4A4A"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">정렬</text>
+</svg>

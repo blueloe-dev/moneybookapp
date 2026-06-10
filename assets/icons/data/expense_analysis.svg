@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <path d="M14 62 L26 48 L38 52 L50 28 L66 36" stroke="#FF5252" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="18" y="14" width="14" height="28" rx="3" fill="#FECACA" stroke="#FF5252" stroke-width="1.5"/>
+  <rect x="36" y="22" width="14" height="20" rx="3" fill="#FECACA" stroke="#FF5252" stroke-width="1.5"/>
+  <rect x="54" y="18" width="14" height="24" rx="3" fill="#FECACA" stroke="#FF5252" stroke-width="1.5"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">지출분석</text>
+</svg>

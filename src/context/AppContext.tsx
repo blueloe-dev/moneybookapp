@@ -6,7 +6,7 @@ import React, {
   useCallback,
   ReactNode,
 } from 'react';
-import { Transaction, RecurringTransaction } from '../types';
+import { Transaction, RecurringTransaction, CategoryItem } from '../types';
 import {
   fetchTransactions,
   addTransaction,
@@ -16,6 +16,11 @@ import {
   addRecurring,
   updateRecurring,
   deleteRecurring,
+  fetchCategories,
+  addCat,
+  deleteCat,
+  addSubcat,
+  deleteSubcat,
 } from '../services/storage';
 
 // ── State & Actions ─────────────────────────────────────
@@ -23,6 +28,8 @@ import {
 interface AppState {
   transactions: Transaction[];
   recurring: RecurringTransaction[];
+  expenseCats: CategoryItem[];
+  incomeCats: CategoryItem[];
   loading: boolean;
   error: string | null;
 }
@@ -36,12 +43,15 @@ type Action =
   | { type: 'ADD_RECURRING'; payload: RecurringTransaction }
   | { type: 'UPDATE_RECURRING'; payload: RecurringTransaction }
   | { type: 'DELETE_RECURRING'; payload: string }
+  | { type: 'SET_CATS'; catType: 'expense' | 'income'; cats: CategoryItem[] }
   | { type: 'SET_LOADING'; payload: boolean }
   | { type: 'SET_ERROR'; payload: string | null };
 
 const initialState: AppState = {
   transactions: [],
   recurring: [],
+  expenseCats: [],
+  incomeCats: [],
   loading: true,
   error: null,
 };
@@ -80,6 +90,10 @@ function reducer(state: AppState, action: Action): AppState {
         ...state,
         recurring: state.recurring.filter((r) => r.id !== action.payload),
       };
+    case 'SET_CATS':
+      return action.catType === 'expense'
+        ? { ...state, expenseCats: action.cats }
+        : { ...state, incomeCats: action.cats };
     case 'SET_LOADING':
       return { ...state, loading: action.payload };
     case 'SET_ERROR':
@@ -98,6 +112,11 @@ interface AppContextValue extends AppState {
   addRec: (data: Omit<RecurringTransaction, 'id'>) => Promise<void>;
   updateRec: (id: string, data: Partial<RecurringTransaction>) => Promise<void>;
   deleteRec: (id: string) => Promise<void>;
+  // 카테고리 조작
+  addCategory: (catType: 'expense' | 'income', name: string) => Promise<void>;
+  deleteCategory: (catType: 'expense' | 'income', name: string) => Promise<void>;
+  addSubcategory: (catType: 'expense' | 'income', parent: string, child: string) => Promise<void>;
+  deleteSubcategory: (catType: 'expense' | 'income', parent: string, child: string) => Promise<void>;
   refreshData: () => Promise<void>;
 }
 
@@ -109,9 +128,16 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   const loadData = useCallback(async () => {
     try {
       dispatch({ type: 'SET_LOADING', payload: true });
-      const [txs, recs] = await Promise.all([fetchTransactions(), fetchRecurring()]);
+      const [txs, recs, expCats, incCats] = await Promise.all([
+        fetchTransactions(),
+        fetchRecurring(),
+        fetchCategories('expense'),
+        fetchCategories('income'),
+      ]);
       dispatch({ type: 'SET_TRANSACTIONS', payload: txs });
       dispatch({ type: 'SET_RECURRING', payload: recs });
+      dispatch({ type: 'SET_CATS', catType: 'expense', cats: expCats });
+      dispatch({ type: 'SET_CATS', catType: 'income', cats: incCats });
     } catch (e: any) {
       dispatch({ type: 'SET_ERROR', payload: e.message });
     } finally {
@@ -119,39 +145,48 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     }
   }, []);
 
-  // 앱 시작 시 로컬 데이터 불러오기
-  useEffect(() => {
-    loadData();
-  }, [loadData]);
+  useEffect(() => { loadData(); }, [loadData]);
 
   const addTx = async (data: Omit<Transaction, 'id'>) => {
     const newItem = await addTransaction(data);
     dispatch({ type: 'ADD_TRANSACTION', payload: newItem });
   };
-
   const updateTx = async (id: string, data: Partial<Transaction>) => {
     const updated = await updateTransaction(id, data);
     dispatch({ type: 'UPDATE_TRANSACTION', payload: updated });
   };
-
   const deleteTx = async (id: string) => {
     await deleteTransaction(id);
     dispatch({ type: 'DELETE_TRANSACTION', payload: id });
   };
-
   const addRec = async (data: Omit<RecurringTransaction, 'id'>) => {
     const newItem = await addRecurring(data);
     dispatch({ type: 'ADD_RECURRING', payload: newItem });
   };
-
   const updateRec = async (id: string, data: Partial<RecurringTransaction>) => {
     const updated = await updateRecurring(id, data);
     dispatch({ type: 'UPDATE_RECURRING', payload: updated });
   };
-
   const deleteRec = async (id: string) => {
     await deleteRecurring(id);
     dispatch({ type: 'DELETE_RECURRING', payload: id });
+  };
+
+  const addCategory = async (catType: 'expense' | 'income', name: string) => {
+    const cats = await addCat(catType, name);
+    dispatch({ type: 'SET_CATS', catType, cats });
+  };
+  const deleteCategory = async (catType: 'expense' | 'income', name: string) => {
+    const cats = await deleteCat(catType, name);
+    dispatch({ type: 'SET_CATS', catType, cats });
+  };
+  const addSubcategory = async (catType: 'expense' | 'income', parent: string, child: string) => {
+    const cats = await addSubcat(catType, parent, child);
+    dispatch({ type: 'SET_CATS', catType, cats });
+  };
+  const deleteSubcategory = async (catType: 'expense' | 'income', parent: string, child: string) => {
+    const cats = await deleteSubcat(catType, parent, child);
+    dispatch({ type: 'SET_CATS', catType, cats });
   };
 
   return (
@@ -160,6 +195,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
         ...state,
         addTx, updateTx, deleteTx,
         addRec, updateRec, deleteRec,
+        addCategory, deleteCategory, addSubcategory, deleteSubcategory,
         refreshData: loadData,
       }}
     >

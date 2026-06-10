@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <rect x="10" y="24" width="60" height="32" rx="5" stroke="#4A4A4A" stroke-width="2.5" fill="none"/>
+  <circle cx="40" cy="40" r="10" stroke="#4A4A4A" stroke-width="2.5" fill="none"/>
+  <circle cx="18" cy="40" r="4" stroke="#4A4A4A" stroke-width="2" fill="none"/>
+  <circle cx="62" cy="40" r="4" stroke="#4A4A4A" stroke-width="2" fill="none"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">현금</text>
+</svg>

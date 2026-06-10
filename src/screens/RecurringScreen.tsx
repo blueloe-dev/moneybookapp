@@ -6,7 +6,7 @@ import {
 import { useApp } from '../context/AppContext';
 import {
   RecurringTransaction, RecurringFrequency, TransactionType,
-  Category, EXPENSE_CATEGORIES, INCOME_CATEGORIES,
+  EXPENSE_CATEGORIES, INCOME_CATEGORIES,
 } from '../types';
 import { formatCurrency } from '../utils/helpers';
 
@@ -126,7 +126,7 @@ function RecurringModal({
 }) {
   const [type, setType] = useState<TransactionType>(editItem?.type ?? 'expense');
   const [amount, setAmount] = useState(editItem ? String(editItem.amount) : '');
-  const [category, setCategory] = useState<Category>(editItem?.category ?? '식비');
+  const [category, setCategory] = useState<string>(editItem?.category ?? '식비');
   const [memo, setMemo] = useState(editItem?.memo ?? '');
   const [freq, setFreq] = useState<RecurringFrequency>(editItem?.frequency ?? 'monthly');
   const [dayOfMonth, setDayOfMonth] = useState(editItem?.dayOfMonth ?? 1);

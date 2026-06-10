@@ -1,50 +1,52 @@
 export type TransactionType = 'income' | 'expense';
 
-export type Category =
-  | '식비'
-  | '교통'
-  | '쇼핑'
-  | '의료'
-  | '문화/여가'
-  | '통신'
-  | '주거'
-  | '교육'
-  | '저축'
-  | '급여'
-  | '부수입'
-  | '기타';
+// ── 카테고리 ──────────────────────────────────────────────
 
-export const EXPENSE_CATEGORIES: Category[] = [
-  '식비', '교통', '쇼핑', '의료', '문화/여가', '통신', '주거', '교육', '기타',
+export interface CategoryItem {
+  name: string;       // 1뎁스 이름
+  isDefault: boolean; // true = 삭제 불가 기본 카테고리
+  children: string[]; // 2뎁스 목록
+}
+
+// 기본 카테고리 이름 목록 (1뎁스)
+export const EXPENSE_CATEGORIES: string[] = [
+  '식비', '교통', '쇼핑', '의료', '문화/여가', '통신', '주거', '교육', '정기결제', '기타',
 ];
 
-export const INCOME_CATEGORIES: Category[] = [
+export const INCOME_CATEGORIES: string[] = [
   '급여', '부수입', '저축', '기타',
 ];
 
-export const CATEGORY_COLORS: Record<Category, string> = {
-  식비: '#FF6384',
-  교통: '#36A2EB',
-  쇼핑: '#FFCE56',
-  의료: '#4BC0C0',
-  '문화/여가': '#9966FF',
-  통신: '#FF9F40',
-  주거: '#C9CBCF',
-  교육: '#7EC8E3',
-  저축: '#00B388',
-  급여: '#6C63FF',
-  부수입: '#F67280',
-  기타: '#aaaaaa',
-};
+// 카테고리 문자열 파싱 유틸 (구분자: ">")
+// 예) "식비>외식" → { parent: "식비", child: "외식" }
+// 예) "식비"     → { parent: "식비", child: "" }
+export function parseCategoryString(cat: string): { parent: string; child: string } {
+  const idx = cat.indexOf('>');
+  if (idx === -1) return { parent: cat, child: '' };
+  return { parent: cat.slice(0, idx), child: cat.slice(idx + 1) };
+}
+
+export function buildCategoryString(parent: string, child: string): string {
+  return child ? `${parent}>${child}` : parent;
+}
+
+// ── 결제수단 ─────────────────────────────────────────────
+
+export const PAYMENT_METHODS = [
+  '현금', '체크카드', '신용카드', '카카오페이', '네이버페이', '토스', '계좌이체', '기타',
+];
+
+// ── 거래 내역 ─────────────────────────────────────────────
 
 export interface Transaction {
   id: string;
   type: TransactionType;
   amount: number;
-  category: Category;
+  category: string;      // "1뎁스" 또는 "1뎁스>2뎁스"
   memo: string;
-  date: string; // ISO string
-  recurringId?: string; // 반복 지출과 연결된 경우
+  paymentMethod?: string;
+  date: string;          // ISO string
+  recurringId?: string;
   createdAt: string;
 }
 
@@ -54,23 +56,29 @@ export interface RecurringTransaction {
   id: string;
   type: TransactionType;
   amount: number;
-  category: Category;
+  category: string;
   memo: string;
+  paymentMethod?: string;
   frequency: RecurringFrequency;
-  dayOfMonth?: number;  // monthly: 1~31
-  dayOfWeek?: number;   // weekly: 0(일)~6(토)
+  dayOfMonth?: number;
+  dayOfWeek?: number;
   isActive: boolean;
   startDate: string;
   createdAt: string;
 }
 
+// ── 네비게이션 ────────────────────────────────────────────
+
 export type RootTabParamList = {
   Home: undefined;
+  Records: undefined;
   Stats: undefined;
-  Recurring: undefined;
+  Settings: undefined;
 };
 
 export type RootStackParamList = {
   Main: undefined;
   AddTransaction: { transactionId?: string };
+  Recurring: undefined;
+  Category: { type: 'expense' | 'income' };
 };

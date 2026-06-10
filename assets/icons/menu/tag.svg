@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <path d="M14 14 L14 42 L42 70 C44 72 47 72 49 70 L70 49 C72 47 72 44 70 42 L42 14 Z" stroke="#4A4A4A" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+  <circle cx="28" cy="28" r="5" fill="#4A4A4A"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">태그</text>
+</svg>

@@ -3,13 +3,13 @@ import { ko } from 'date-fns/locale';
 import { Transaction } from '../types';
 
 export const formatCurrency = (amount: number): string =>
-  `₩${amount.toLocaleString('ko-KR')}`;
+  `\u20a9${amount.toLocaleString('ko-KR')}`;
 
 export const formatDate = (dateStr: string): string =>
-  format(parseISO(dateStr), 'M월 d일 (E)', { locale: ko });
+  format(parseISO(dateStr), 'M\uc6d4 d\uc77c (E)', { locale: ko });
 
 export const formatMonth = (date: Date): string =>
-  format(date, 'yyyy년 M월', { locale: ko });
+  format(date, 'yyyy\ub144 M\uc6d4', { locale: ko });
 
 export const getMonthTransactions = (
   transactions: Transaction[],
@@ -28,12 +28,14 @@ export const sumByType = (
 ): number =>
   transactions.filter((t) => t.type === type).reduce((acc, t) => acc + t.amount, 0);
 
+/** \ud1b5\uacc4\uc6a9: 1\ub0e5\uc2a4(\ubd80\ubaa8) \uae30\uc900\uc73c\ub85c \uae08\uc561 \ud569\uc0b0. "\uc2dd\ube44>\uc678\uc2dd" => "\uc2dd\ube44" */
 export const groupByCategory = (
   transactions: Transaction[],
 ): Record<string, number> => {
   return transactions.reduce(
     (acc, t) => {
-      acc[t.category] = (acc[t.category] || 0) + t.amount;
+      const parent = t.category.split('>')[0];
+      acc[parent] = (acc[parent] || 0) + t.amount;
       return acc;
     },
     {} as Record<string, number>,
@@ -53,3 +55,7 @@ export const groupByDate = (
     {} as Record<string, Transaction[]>,
   );
 };
+
+/** "\uc2dd\ube44>\uc678\uc2dd" => "\uc2dd\ube44 > \uc678\uc2dd" */
+export const formatCategoryLabel = (cat: string): string =>
+  cat.replace('>', ' > ');

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <path d="M16 64 L20 48 L50 18 C53 15 58 15 61 18 C64 21 64 26 61 29 L31 59 Z" stroke="#4A4A4A" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+  <line x1="44" y1="24" x2="56" y2="36" stroke="#4A4A4A" stroke-width="2.5"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">편집</text>
+</svg>

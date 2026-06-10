@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <circle cx="40" cy="40" r="28" fill="#FF5252"/>
+  <line x1="40" y1="27" x2="40" y2="53" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="27" y1="40" x2="53" y2="40" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">추가</text>
+</svg>

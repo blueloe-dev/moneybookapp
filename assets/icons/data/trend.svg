@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <path d="M14 60 L28 44 L40 50 L52 28 L66 18" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <line x1="14" y1="64" x2="66" y2="64" stroke="#4A4A4A" stroke-width="2" stroke-linecap="round"/>
+  <line x1="14" y1="14" x2="14" y2="64" stroke="#4A4A4A" stroke-width="2" stroke-linecap="round"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">추이</text>
+</svg>

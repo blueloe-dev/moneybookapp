@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <path d="M44 22 L22 22 L22 58 L44 58" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M38 32 L58 40 L38 48" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <line x1="46" y1="40" x2="58" y2="40" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">로그아웃</text>
+</svg>

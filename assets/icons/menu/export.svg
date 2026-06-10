@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <rect x="16" y="14" width="38" height="48" rx="4" stroke="#4A4A4A" stroke-width="2.5" fill="none"/>
+  <path d="M54 30 L64 30 L64 68 L26 68 L26 62" stroke="#4A4A4A" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+  <path d="M35 38 L35 56 M35 56 L28 49 M35 56 L42 49" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">내보내기</text>
+</svg>

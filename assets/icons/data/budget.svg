@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <circle cx="40" cy="36" r="22" stroke="#4A4A4A" stroke-width="2.5" fill="none"/>
+  <path d="M40 36 L40 18" stroke="#4A4A4A" stroke-width="2" stroke-linecap="round"/>
+  <path d="M40 36 L54 28" stroke="#FF5252" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="40" cy="36" r="3" fill="#4A4A4A"/>
+  <line x1="14" y1="62" x2="66" y2="62" stroke="#4A4A4A" stroke-width="2" stroke-linecap="round"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">예산</text>
+</svg>

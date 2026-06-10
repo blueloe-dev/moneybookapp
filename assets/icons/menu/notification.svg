@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <path d="M40 14 C28 14 22 22 22 32 L22 50 L16 56 L64 56 L58 50 L58 32 C58 22 52 14 40 14Z" stroke="#4A4A4A" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+  <path d="M33 56 C33 60 36 63 40 63 C44 63 47 60 47 56" stroke="#4A4A4A" stroke-width="2.5" fill="none"/>
+  <circle cx="40" cy="14" r="3" fill="#4A4A4A"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">알림</text>
+</svg>

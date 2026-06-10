@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <path d="M16 42 L32 58 L64 22" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">체크</text>
+</svg>

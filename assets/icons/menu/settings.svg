@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="104" viewBox="0 0 80 104">
+  <circle cx="40" cy="40" r="12" stroke="#4A4A4A" stroke-width="2.5" fill="none"/>
+  <path d="M40 16 L40 24 M40 56 L40 64 M16 40 L24 40 M56 40 L64 40 M23.5 23.5 L29.2 29.2 M50.8 50.8 L56.5 56.5 M56.5 23.5 L50.8 29.2 M29.2 50.8 L23.5 56.5" stroke="#4A4A4A" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="40" y="96" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#555" font-weight="600">설정</text>
+</svg>
